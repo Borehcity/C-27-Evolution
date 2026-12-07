@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10172a">
+<meta name="description" content="C-27 Evolution — seu RPG de evolução física.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>C-27 Evolution RPG</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">C<span>27</span></div><div><strong>C-27 EVOLUTION</strong><small>PROGRAMA DE EVOLUÇÃO FÍSICA</small></div></div>
+  <button class="icon-btn" id="installBtn" hidden aria-label="Instalar aplicativo">⇩</button>
+</header>
+<main>
+  <section class="hero panel rpg-hero">
+    <div class="hero-top"><span class="eyebrow">FICHA DO OPERADOR</span><span class="status"><i></i> SISTEMA ATIVO</span></div>
+    <div class="operator-card">
+      <div class="avatar-frame"><img id="headerAvatar" alt="Avatar do operador" hidden><span id="avatarFallback">C27</span></div>
+      <div class="operator-identity"><span class="eyebrow">PERSONAGEM • NÍVEL <b id="operatorLevel">01</b></span><h1 id="operatorHeaderName">OPERADOR C-27</h1><div class="rank-row compact-rank"><div><div class="eyebrow">PATENTE ATUAL</div><h2 id="rankName">LATÃO</h2><p id="rankTitle">RECRUTA</p></div><div class="rank-emblem" id="rankEmblem">Ⅰ</div></div></div>
+    </div>
+    <div class="xp-line"><div><span>EXPERIÊNCIA</span><b id="xpText">0 XP</b></div><div class="progress"><span id="xpBar"></span></div><small id="nextRank">Comece sua primeira missão.</small></div>
+    <div class="hero-stats"><div><b id="streak">0</b><small>DIAS DE SEQUÊNCIA</small></div><div><b id="week">1/28</b><small>SEMANA DO PROGRAMA</small></div><div><b id="doneToday">0/0</b><small>MISSÕES HOJE</small></div></div>
+    <button class="hero-profile-link" data-goto="profile">✦ Personalizar personagem</button>
+  </section>
+
+  <nav class="tabs" aria-label="Navegação principal">
+    <button class="tab active" data-tab="dashboard">⌂<span>Painel</span></button>
+    <button class="tab" data-tab="training">⚔<span>Treinos</span></button>
+    <button class="tab" data-tab="missions">◎<span>Missões</span></button>
+    <button class="tab" data-tab="ranks">♜<span>Patentes</span></button>
+    <button class="tab" data-tab="progress">↗<span>Evolução</span></button>
+    <button class="tab" data-tab="profile">⚙<span>Perfil</span></button>
+  </nav>
+
+  <section id="dashboard" class="view active">
+    <div class="section-head"><div><span class="eyebrow">CENTRAL DE COMANDO</span><h2>Visão geral</h2></div><span class="date-pill" id="todayLabel"></span></div>
+    <div class="command-strip"><div><span class="eyebrow">CENTRAL DE COMANDO</span><b>Seu próximo avanço começa com uma missão.</b></div><button class="primary" data-goto="training">INICIAR MISSÃO ↗</button></div>
+    <div class="grid2 attribute-grid" id="attributeCards"></div>
+    <div class="section-head compact"><div><span class="eyebrow">OBJETIVO ATUAL</span><h2>Campanha de 28 semanas</h2></div><b id="campaignPct">0%</b></div>
+    <div class="panel campaign"><div class="campaign-bar"><span id="campaignBar"></span></div><p id="phaseText">Fase 1 • Fundação</p><small>Progresso calculado pela semana selecionada no seu perfil.</small></div>
+    <div class="section-head compact"><div><span class="eyebrow">AÇÃO RECOMENDADA</span><h2>Missões de hoje</h2></div><button class="text-btn" data-goto="missions">Ver todas →</button></div>
+    <div id="todayPreview" class="mission-list"></div>
+    <div class="notice">⚠️ Treine com técnica e respeite a recuperação. Dor no peito, tontura, desmaio ou falta de ar incomum exigem interrupção e avaliação médica. Se tiver epilepsia ou outra condição, ajuste o plano com seu profissional de saúde.</div>
+  </section>
+
+
+  <section id="training" class="view">
+    <div class="section-head"><div><span class="eyebrow">CAMPANHA PRINCIPAL</span><h2>Programa de 28 semanas</h2></div><span class="date-pill" id="trainingWeekLabel">SEMANA 1</span></div>
+    <div class="panel campaign"><div class="section-head compact"><div><span class="eyebrow">FASE ATUAL</span><h3 id="trainingPhase">Fundação</h3></div><b id="trainingPhaseWeeks">1–4</b></div><div class="campaign-bar"><span id="trainingPhaseBar"></span></div><p id="trainingFocus"></p><div class="training-controls"><button class="secondary" id="weekBack">− Semana</button><button class="secondary" id="weekForward">+ Semana</button><button class="text-btn" id="weekCurrent">Minha semana</button></div></div>
+    <div class="notice">Plano-base sem equipamentos. Ajuste a amplitude e as repetições ao seu nível; mantenha 1–3 repetições na reserva. Não treine até a falha. Pare diante de dor aguda, tontura, dor no peito ou falta de ar incomum.</div>
+    <div class="section-head compact"><div><span class="eyebrow">ROTINA SEMANAL</span><h2>Missões de treinamento</h2></div></div><div id="weeklySchedule" class="training-days"></div>
+    <div class="panel"><h3>Como progredir</h3><ul class="guide-list"><li>Comece pelo limite inferior das repetições e priorize a técnica.</li><li>Quando completar todas as séries com controle em duas sessões, acrescente 1–2 repetições por série.</li><li>Ao atingir o limite superior, avance uma série ou uma variação — nunca tudo ao mesmo tempo.</li><li>Se a recuperação piorar, reduza uma série ou repita a semana anterior.</li><li>Aqueça por 5–8 minutos e desaqueça por 3–5 minutos.</li></ul></div>
+    <div class="panel"><h3>Registro da sessão</h3><p class="muted">Selecione uma sessão, marque os exercícios realizados e conclua para registrar XP.</p><div id="sessionDetail"></div></div>
+  </section>
+
+  <section id="missions" class="view">
+    <div class="section-head"><div><span class="eyebrow">CENTRAL DE OPERAÇÕES</span><h2>Missões diárias</h2></div><span class="date-pill" id="missionDate"></span></div>
+    <div class="panel mission-intro"><b>Regra do operador</b><p>Conclua apenas atividades planejadas e adequadas à sua condição. Descanso programado também conta como disciplina — não é necessário treinar até a falha.</p></div>
+    <div id="missionList" class="mission-list"></div>
+    <div class="panel add-mission"><h3>Missão personalizada</h3><div class="inline-form"><input id="customMission" maxlength="70" placeholder="Ex.: caminhada leve 20 min"><button class="primary" id="addMission">Adicionar</button></div><small>Missões personalizadas valem 10 XP quando concluídas.</small></div>
+  </section>
+
+  <section id="ranks" class="view">
+    <div class="section-head"><div><span class="eyebrow">SISTEMA DE PROGRESSÃO</span><h2>Quadro de patentes</h2></div></div>
+    <div class="panel"><p class="muted">Sua patente geral evolui com XP. Cada liga possui cinco divisões. A progressão é acumulativa e não perde XP.</p><div id="rankList" class="rank-list"></div></div>
+  </section>
+
+  <section id="progress" class="view">
+    <div class="section-head"><div><span class="eyebrow">REGISTRO DE DESEMPENHO</span><h2>Evolução</h2></div></div>
+    <div class="grid2" id="progressSummary"></div>
+    <div class="panel"><h3>Registrar teste físico</h3><form id="testForm">
+      <label>Tipo de teste<select id="testType"><option>Flexões técnicas</option><option>Agachamentos em 2 minutos</option><option>Prancha (segundos)</option><option>Burpees em 5 minutos</option><option>Corrida/caminhada (metros em 30 min)</option><option>Circunferência abdominal (cm)</option><option>Peso corporal (kg)</option></select></label>
+      <label>Resultado<input id="testValue" type="number" min="0" step="any" required placeholder="Digite o resultado"></label>
+      <button class="primary" type="submit">Salvar avaliação</button>
+    </form></div>
+    <div class="panel"><h3>Histórico recente</h3><div id="historyList" class="history-list"><p class="muted">Nenhum registro ainda.</p></div></div>
+  </section>
+
+  <section id="profile" class="view">
+    <div class="section-head"><div><span class="eyebrow">CONFIGURAÇÕES DO OPERADOR</span><h2>Perfil e dados</h2></div></div>
+    <div class="panel profile-avatar-panel">
+      <h3>Personagem e identidade</h3>
+      <div class="profile-avatar-row"><div class="avatar-frame profile-avatar-frame"><img id="profileAvatar" alt="Foto do perfil" hidden><span id="profileAvatarFallback">C27</span></div><div><b id="profileDisplayName">OPERADOR C-27</b><small>Escolha uma foto para representar seu personagem.</small></div></div>
+      <div class="button-row"><label class="file-button">Escolher foto<input id="avatarFile" type="file" accept="image/*"></label><button class="secondary" type="button" id="removeAvatar">Remover foto</button></div>
+      <small>A imagem é reduzida e salva somente neste dispositivo.</small>
+    </div>
+    <div class="panel"><form id="profileForm">
+      <label>Nome de operador<input id="operatorName" maxlength="40" placeholder="Ex.: Operador C-27"></label>
+      <label>Semana atual do programa (1–28)<input id="programWeek" type="number" min="1" max="28" value="1"></label>
+      <label>Meta semanal de treinos<select id="weeklyGoal"><option value="3">3 dias</option><option value="4">4 dias</option><option value="5" selected>5 dias</option><option value="6">6 dias</option></select></label>
+      <button class="primary" type="submit">Salvar perfil</button>
+    </form></div>
+    <div class="panel"><h3>Dados e privacidade</h3><p class="muted">Seus dados ficam neste navegador. Limpar os dados do navegador pode apagar seu progresso. Faça backups regularmente.</p><div class="button-row"><button class="secondary" id="exportBtn">Exportar backup</button><label class="file-button">Importar backup<input id="importFile" type="file" accept="application/json"></label></div><button class="danger full" id="resetBtn">Apagar todo o progresso</button></div>
+    <div class="panel"><h3>Sobre o programa</h3><p class="muted">C-27 Evolution • versão 2.1 RPG. Sistema pessoal de acompanhamento. Não substitui avaliação médica, orientação profissional ou edital oficial de TAF.</p></div>
+  </section>
+</main>
+<footer> C-27 EVOLUTION <span>•</span> EVOLUÇÃO COM DISCIPLINA</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
