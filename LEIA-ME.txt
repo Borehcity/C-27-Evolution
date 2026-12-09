@@ -1,26 +1,31 @@
-C-27 EVOLUTION v2.1 RPG
+C-27 EVOLUTION v2.2 RPG — PATENTES PERSONALIZADAS
 
 O QUE MUDOU
-- Interface de personagem/operador com visual RPG.
-- Avatar selecionável da galeria Android, comprimido e salvo localmente.
-- Nível de personagem calculado a cada 100 XP.
-- Atalho de iniciar missão no painel.
-- Mantida a base de treinamento de 28 semanas, sessões, XP, patentes, atributos, histórico, avaliações e backup.
-- Cache offline atualizado para v2.1.
+- As dez imagens fornecidas foram integradas ao emblema da patente atual e ao quadro de patentes.
+- A patente LATÃO utiliza o arquivo ferro.png fornecido no ZIP (insígnia com duas divisas), renomeado internamente para latao.png para corresponder ao nome escolhido no aplicativo.
+- As imagens são exibidas com object-fit: contain, sem corte e preservando a proporção.
+- Cache offline atualizado para v2.2 e inclui as dez imagens.
+- Mantidos os dados locais, XP, níveis, divisões, atributos, missões, treinos, histórico, testes, avatar e backup.
 
-PUBLICAÇÃO
-1. Extraia este ZIP.
-2. Envie TODOS os arquivos desta pasta para a raiz do repositório GitHub, substituindo os antigos.
-3. Confirme que index.html, app.js, style.css, manifest.webmanifest, sw.js e icon.svg estão na raiz.
-4. No GitHub, abra Settings > Pages e confirme a publicação.
-5. Abra o site no Chrome Android. Se a versão antiga aparecer, feche o app, abra o site novamente e recarregue. Se necessário, limpe apenas o cache do site (não os dados do app, a menos que tenha backup).
+PATENTES
+1. LATÃO — ferro.png (arquivo recebido)
+2. BRONZE — bronze.png
+3. PRATA — prata.png
+4. OURO — ouro.png
+5. PLATINA — platina.png
+6. AMETISTA — ametista.png
+7. SAFIRA — safira.png
+8. ESMERALDA — esmeralda.jpg
+9. RUBI — Rubi.png
+10. DIAMANTE — Diamante.png
 
-AVATAR
-No app, abra Perfil > Escolher foto. A imagem é redimensionada e armazenada no navegador do aparelho. Faça backup regularmente. A foto não é enviada para servidor.
+PUBLICAÇÃO NO GITHUB PAGES (ANDROID)
+1. Faça backup do progresso no app: Perfil > Exportar backup.
+2. Baixe e extraia este ZIP.
+3. Envie TODOS os arquivos e a pasta assets para a raiz do repositório GitHub, substituindo os arquivos antigos. Não envie apenas os arquivos soltos: mantenha assets/patentes/.
+4. Confirme que index.html, app.js, style.css, manifest.webmanifest, sw.js, icon.svg e a pasta assets estão na raiz.
+5. Aguarde a publicação do GitHub Pages e reabra o site no Chrome.
+6. Se aparecer a versão antiga, feche e abra o app novamente. Se necessário, limpe somente o cache do site; não apague os dados do navegador.
 
-IMPORTANTE
-Os dez arquivos de imagem originais das patentes não foram incluídos neste envio. Os símbolos atuais das patentes foram preservados; os emblemas personalizados podem ser adicionados quando as imagens forem fornecidas.
-Os dados continuam locais neste navegador/dispositivo. Não há login nem sincronização em nuvem.
-
-
-ATUALIZAÇÃO v2.1: a foto do avatar agora aparece inteira, sem corte, preservando a proporção original. A imagem é reduzida apenas se ultrapassar 1600 px no lado maior, para equilibrar qualidade e armazenamento.
+DADOS E PRIVACIDADE
+Os dados permanecem no armazenamento local do navegador/dispositivo. Esta atualização não exige apagar o progresso. Faça backups regulares.
